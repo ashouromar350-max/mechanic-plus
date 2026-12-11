@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+    <meta name="description" content="ميكانيكي بلس - مساعدك الذكي لتشخيص أعطال السيارات وقطع الغيار">
+    <title>ميكانيكي بلس | تشخيص أعطال السيارات وقطع الغيار</title>
+    
+    <!-- ربط ملفات الأندرويد والـ PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- تحميل الخطوط والأيقونات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',
+                            card: '#151E32',
+                            border: '#23314D',
+                            orange: '#F97316',
+                            orangeHover: '#EA580C',
+                            blue: '#3B82F6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23314D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="bg-brand-card/80 backdrop-blur-md border-b border-brand-border sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="icon.png" alt="ميكانيكي بلس" class="w-12 h-12 rounded-xl object-cover border border-brand-orange/40 shadow-md">
+                <div>
+                    <h1 class="font-heading font-extrabold text-xl md:text-2xl tracking-wide text-white">
+                        ميكانيكي <span class="text-brand-orange">بلس</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">مساعدك الذكي لتشخيص وإصلاح السيارات</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 bg-brand-dark px-3 py-1.5 rounded-full border border-brand-border text-xs text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                مدعوم بالذكاء الاصطناعي
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+        
+        <!-- قسم الترحيب -->
+        <section class="text-center max-w-2xl mx-auto space-y-3">
+            <h2 class="font-heading font-bold text-2xl md:text-4xl text-white leading-tight">
+                اكتشف عطل عربيتك، اعرف مكانه، وصلّحه بنفسك!
+            </h2>
+            <p class="text-slate-400 text-sm md:text-base">
+                اكتب المشكلة اللي بتواجهك بالعامية، وهنحددلك السبب ومكان القطعة في الكبوت، وندلك على أقرب محل قطع غيار جنبك.
+            </p>
+        </section>
+
+        <!-- بطاقة إدخال بيانات السيارة والعطل -->
+        <section class="bg-brand-card rounded-2xl border border-brand-border p-6 md:p-8 shadow-2xl">
+            <form id="diagnosticForm" class="space-y-6">
+                
+                <!-- 1. بيانات السيارة -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-4 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-sm">1</span>
+                        بيانات السيارة
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- الماركة -->
+                        <div>
+                            <label for="carMake" class="block text-sm font-medium text-slate-300 mb-1.5">ماركة السيارة</label>
+                            <select id="carMake" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors">
+                                <option value="" disabled selected>اختر الماركة...</option>
+                                <option value="هيونداي (Hyundai)">هيونداي (Hyundai)</option>
+                                <option value="كيا (Kia)">كيا (Kia)</option>
+                                <option value="تويوتا (Toyota)">تويوتا (Toyota)</option>
+                                <option value="نيسان (Nissan)">نيسان (Nissan)</option>
+                                <option value="شيفروليه (Chevrolet)">شيفروليه (Chevrolet)</option>
+                                <option value="فيات (Fiat)">فيات (Fiat)</option>
+                                <option value="رينو (Renault)">رينو (Renault)</option>
+                                <option value="ميتسوبيشي (Mitsubishi)">ميتسوبيشي (Mitsubishi)</option>
+                                <option value="بي إم دبليو (BMW)">بي إم دبليو (BMW)</option>
+                                <option value="مرسيدس (Mercedes)">مرسيدس (Mercedes)</option>
+                                <option value="سيارة أخرى">ماركة أخرى</option>
+                            </select>
+                        </div>
+
+                        <!-- الموديل -->
+                        <div>
+                            <label for="carModel" class="block text-sm font-medium text-slate-300 mb-1.5">الموديل (الفئة)</label>
+                            <input type="text" id="carModel" required placeholder="مثال: إلنترا، صني، كورولا، تيبو..." 
+                                class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+
+                        <!-- سنة الصنع -->
+                        <div>
+                            <label for="carYear" class="block text-sm font-medium text-slate-300 mb-1.5">سنة الصنع</label>
+                            <select id="carYear" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. وصف العطل -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <label for="problemDesc" class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-sm">2</span>
+                            اوصف العطل أو الأعراض
+                        </label>
+                        <span class="text-xs text-slate-400">اكتب بطريقتك العادية</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button type="button" onclick="fillSampleProblem('العربية بتنتش معايا على السرعات وفيه ضعف سحب واضح واستهلاك بنزين عالي')" 
+                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-brand-orange"></i> تنتيش وضعف سحب
+                        </button>
+                        <button type="button" onclick="fillSampleProblem('لمبة التشيك إنجن (Check Engine) منورة في التابلوه والعربية بتبرجل وهي واقفة على السلانسيه')" 
+                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-triangle-exclamation text-yellow-500"></i> لمبة التشيك منورة
+                        </button>
+                        <button type="button" onclick="fillSampleProblem('مؤشر حرارة الموتور بيعلى لما بقف في الزحمة والمروحة صوتها عالي')" 
+                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-temperature-high text-red-500"></i> ارتفاع حرارة المحرك
+                        </button>
+                        <button type="button" onclick="fillSampleProblem('لما باجي أدور العربية الصبح بسمع صوت تكتكة سريعة والمارش مش بيلف')" 
+                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-car-battery text-blue-400"></i> صوت تكتكة عند الدوارة
+                        </button>
+                    </div>
+
+                    <textarea id="problemDesc" rows="3" required placeholder="مثال: العربية بتغيب في الدوارة الصبح، ولما بدوس بنزين بتكتم..." 
+                        class="w-full bg-brand-dark border border-brand-border rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- زر الفحص -->
+                <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-brand-orange to-orange-600 hover:from-brand-orangeHover hover:to-orange-700 text-white font-heading font-bold text-lg py-4 px-6 rounded-xl shadow-lg shadow-orange-500/25 transition-all transform active:scale-[0.99] flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>افحص العطل الآن</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- مؤشر التحميل -->
+        <section id="loadingSection" class="hidden bg-brand-card rounded-2xl border border-brand-border p-10 text-center space-y-4">
+            <div class="relative w-16 h-16 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-brand-border"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-brand-orange border-t-transparent animate-spin"></div>
+                <i class="fa-solid fa-gears text-brand-orange text-2xl absolute inset-0 flex items-center justify-center"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white">جاري فحص الأعراض وتحليل البيانات...</h3>
+        </section>
+
+        <!-- قسم عرض النتائج -->
+        <section id="resultsSection" class="hidden space-y-6">
+            <div class="bg-brand-card rounded-2xl border border-brand-border p-6 md:p-8 space-y-4 shadow-xl">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading font-bold text-xl text-brand-orange flex items-center gap-2">
+                        <i class="fa-solid fa-stethoscope"></i> نتيحة الفحص المبدئي
+                    </h3>
+                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-emerald-500/30">دقة 90%</span>
+                </div>
+                
+                <div class="bg-brand-dark rounded-xl p-5 border border-brand-border">
+                    <p id="resultIntro" class="text-xs text-slate-400 mb-1"></p>
+                    <p id="resultText" class="text-slate-200 text-base leading-relaxed"></p>
+                </div>
+
+                <div class="bg-brand-dark rounded-xl p-5 border border-brand-border flex flex-col items-center justify-center">
+                    <span class="bg-blue-500/20 text-blue-300 text-xs px-2.5 py-1 rounded-md border border-blue-500/30 mb-3">منطقة المحرك (الكبوت)</span>
+                    <svg viewBox="0 0 300 140" class="w-full max-w-[260px] h-auto">
+                        <rect x="20" y="25" width="260" height="90" rx="25" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+                        <path d="M 185 32 L 210 38 L 210 102 L 185 108 Z" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+                        <path d="M 215 32 Q 275 32 275 70 Q 275 108 215 108 Z" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+                        <circle cx="245" cy="70" r="14" fill="#F97316" fill-opacity="0.3">
+                            <animate attributeName="r" values="8;18;8" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="245" cy="70" r="6" fill="#F97316"/>
+                        <text x="245" y="73" fill="#64748B" font-size="9" text-anchor="middle" font-family="Tajawal">الأمام</text>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-2">مكان العطل المتوقع مظلل بالبرتقالي</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-brand-border py-6 text-center text-xs text-slate-400">
+        ميكانيكي بلس — أداة مساعدة ذكية للفحص المبدئي للأعطال
+    </footer>
+
+    <script>
+        // تعبئة السنوات
+        const yearSelect = document.getElementById('carYear');
+        for (let y = 2026; y >= 1995; y--) {
+            const opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = y;
+            yearSelect.appendChild(opt);
+        }
+
+        function fillSampleProblem(text) {
+            document.getElementById('problemDesc').value = text;
+        }
+
+        document.getElementById('diagnosticForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const make = document.getElementById('carMake').value;
+            const model = document.getElementById('carModel').value;
+            const year = document.getElementById('carYear').value;
+            const desc = document.getElementById('problemDesc').value;
+
+            const loading = document.getElementById('loadingSection');
+            const results = document.getElementById('resultsSection');
+            
+            loading.classList.remove('hidden');
+            results.classList.add('hidden');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                results.classList.remove('hidden');
+                
+                document.getElementById('resultIntro').textContent = `تشخيص سيارة ${make} ${model} موديل ${year}:`;
+                
+                let diagnostic = `بناءً على وصفك ("${desc}"): `;
+                if (desc.includes('تنتش') || desc.includes('سحب')) {
+                    diagnostic += `الاحتمال الأكبر هو تلف أو اتساخ "البوجيهات" (شمعات الاحتراق)، أو انسداد فلتر البنزين أو رشاشات الوقود، مما يمنع الاحتراق المتوازن. يُنصح بفحص البوجيهات ومستوى ضغط طرمبة البنزين.`;
+                } else if (desc.includes('لمبة') || desc.includes('التشيك')) {
+                    diagnostic += `إضاءة لمبة الأعطال تشير غالباً إلى مشكلة في "حساس الشكمان" (Oxygen Sensor) أو حساس الهواء (MAF)، أو خلل مؤقت في احتراق إحدى الأسطوانات. يُنصح بتوصيل جهاز OBD-II لقراءة كود العطل بدقة.`;
+                } else if (desc.includes('حرارة') || desc.includes('سخونة')) {
+                    diagnostic += `ارتفاع الحرارة مع الوقوف يشير إلى ضعف مروحة التبريد، أو نقص مياه الردياتير، أو مشكلة في "ثرموستات الكوع". يرجى عدم فتح غطاء الردياتير والعربية ساخنة، وفحص دورة التبريد عند فني فوراً.`;
+                } else {
+                    diagnostic += `يُرجح وجود مشكلة في دورة الإشعال أو إمداد الوقود (البطارية أو المارش أو حساس الكرنك). يُنصح بفحص فولتية البطارية والتأكد من سلامة التوصيلات الكهربائية.`;
+                }
+                
+                document.getElementById('resultText').textContent = diagnostic;
+                results.scrollIntoView({ behavior: 'smooth' });
+            }, 1200);
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

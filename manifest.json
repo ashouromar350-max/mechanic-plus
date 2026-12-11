@@ -1,0 +1,21 @@
+{
+  "name": "ميكانيكي بلس",
+  "short_name": "ميكانيكي بلس",
+  "description": "تشخيص أعطال السيارات وقطع الغيار",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
