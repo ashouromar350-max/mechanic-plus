@@ -1,290 +1,620 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0B1120">
-    <meta name="description" content="ميكانيكي بلس - مساعدك الذكي لتشخيص أعطال السيارات وقطع الغيار">
-    <title>ميكانيكي بلس | تشخيص أعطال السيارات وقطع الغيار</title>
-    
-    <!-- ربط ملفات الأندرويد والـ PWA -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="icon.png">
-    <link rel="apple-touch-icon" href="icon.png">
-
-    <!-- تحميل الخطوط والأيقونات -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
-                        heading: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0B1120',
-                            card: '#151E32',
-                            border: '#23314D',
-                            orange: '#F97316',
-                            orangeHover: '#EA580C',
-                            blue: '#3B82F6',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0B1120;
-            color: #F8FAFC;
-            overflow-x: hidden;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B1120;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #23314D;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #F97316;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ميكانيكي بلس | Mechanic Plus</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #273549;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #070b14 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    header img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    header p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover, .chip.active {
+      background: var(--accent);
+      color: #06121e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button.primary {
+      flex: 1;
+      min-width: 180px;
+      background: var(--accent);
+      color: #06121e;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+    }
+    .result-card.show { display: block; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .badge-warn { background: rgba(245, 158, 11, 0.18); color: var(--warn); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .box {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .box p, .box ol {
+      margin: 0;
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+    .box ol { padding-right: 20px; }
+    .ext-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .ext-links a {
+      text-decoration: none;
+      background: #172554;
+      color: #e0f2fe;
+      border: 1px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .ext-links a.yt {
+      background: #450a0a;
+      color: #fee2e2;
+      border-color: #dc2626;
+    }
+    .small-note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
-
-    <!-- الشريط العلوي (Header) -->
-    <header class="bg-brand-card/80 backdrop-blur-md border-b border-brand-border sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <img src="icon.png" alt="ميكانيكي بلس" class="w-12 h-12 rounded-xl object-cover border border-brand-orange/40 shadow-md">
-                <div>
-                    <h1 class="font-heading font-extrabold text-xl md:text-2xl tracking-wide text-white">
-                        ميكانيكي <span class="text-brand-orange">بلس</span>
-                    </h1>
-                    <p class="text-xs text-slate-400">مساعدك الذكي لتشخيص وإصلاح السيارات</p>
-                </div>
-            </div>
-            <div class="hidden sm:flex items-center gap-2 bg-brand-dark px-3 py-1.5 rounded-full border border-brand-border text-xs text-slate-300">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                مدعوم بالذكاء الاصطناعي
-            </div>
-        </div>
+<body>
+  <div class="app">
+    <header>
+      <img src="icon.png" alt="شعار ميكانيكي بلس" onerror="this.style.display='none'" />
+      <div>
+        <h1>ميكانيكي بلس — Mechanic Plus</h1>
+        <p>تشخيص أعطال السيارات ذاتياً، تحديد مكان القطعة، والوصول لأقرب منافذ قطع الغيار والشرح</p>
+      </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
-        
-        <!-- قسم الترحيب -->
-        <section class="text-center max-w-2xl mx-auto space-y-3">
-            <h2 class="font-heading font-bold text-2xl md:text-4xl text-white leading-tight">
-                اكتشف عطل عربيتك، اعرف مكانه، وصلّحه بنفسك!
-            </h2>
-            <p class="text-slate-400 text-sm md:text-base">
-                اكتب المشكلة اللي بتواجهك بالعامية، وهنحددلك السبب ومكان القطعة في الكبوت، وندلك على أقرب محل قطع غيار جنبك.
-            </p>
-        </section>
+    <section class="panel">
+      <div class="row">
+        <div>
+          <label for="carModel">نوع وموديل السيارة</label>
+          <input id="carModel" type="text" placeholder="مثال: هيونداي إلنترا 2018 أو تويوتا كورولا" />
+        </div>
+        <div>
+          <label for="faultSelect">اختر عطل شائع أو اكتب وصفاً حراً</label>
+          <select id="faultSelect">
+            <option value="">-- اختر عطل من القائمة أو اكتب بالأسفل --</option>
+            <option value="overheating">ارتفاع درجة حرارة المحرك</option>
+            <option value="battery">ضعف البطارية أو عدم دوران المارش</option>
+            <option value="brakes">صوت صفير أو ضعف في الفرامل</option>
+            <option value="ac">ضعف تبريد التكييف أو هواء ساخن</option>
+            <option value="check_engine">إضاءة لمبة Check Engine</option>
+            <option value="misfire">تقطيع أو رجة في المحرك أثناء الوقوف أو التسارع</option>
+            <option value="suspension">طقطقة أو صوت خبط في العفشة والمطبات</option>
+            <option value="steering">ثقل الدركسيون أو صوت عند لفه</option>
+            <option value="smoke">دخان أبيض أو أزرق أو أسود من العادم</option>
+            <option value="alternator">ضعف شحن الدينامو أو خفوت الأنوار</option>
+          </select>
+        </div>
+      </div>
 
-        <!-- بطاقة إدخال بيانات السيارة والعطل -->
-        <section class="bg-brand-card rounded-2xl border border-brand-border p-6 md:p-8 shadow-2xl">
-            <form id="diagnosticForm" class="space-y-6">
-                
-                <!-- 1. بيانات السيارة -->
-                <div>
-                    <h3 class="font-heading font-bold text-lg text-white mb-4 flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-sm">1</span>
-                        بيانات السيارة
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- الماركة -->
-                        <div>
-                            <label for="carMake" class="block text-sm font-medium text-slate-300 mb-1.5">ماركة السيارة</label>
-                            <select id="carMake" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors">
-                                <option value="" disabled selected>اختر الماركة...</option>
-                                <option value="هيونداي (Hyundai)">هيونداي (Hyundai)</option>
-                                <option value="كيا (Kia)">كيا (Kia)</option>
-                                <option value="تويوتا (Toyota)">تويوتا (Toyota)</option>
-                                <option value="نيسان (Nissan)">نيسان (Nissan)</option>
-                                <option value="شيفروليه (Chevrolet)">شيفروليه (Chevrolet)</option>
-                                <option value="فيات (Fiat)">فيات (Fiat)</option>
-                                <option value="رينو (Renault)">رينو (Renault)</option>
-                                <option value="ميتسوبيشي (Mitsubishi)">ميتسوبيشي (Mitsubishi)</option>
-                                <option value="بي إم دبليو (BMW)">بي إم دبليو (BMW)</option>
-                                <option value="مرسيدس (Mercedes)">مرسيدس (Mercedes)</option>
-                                <option value="سيارة أخرى">ماركة أخرى</option>
-                            </select>
-                        </div>
+      <div class="chips" id="quickChips">
+        <button type="button" class="chip" data-fault="overheating">حرارة عالية</button>
+        <button type="button" class="chip" data-fault="battery">البطارية / المارش</button>
+        <button type="button" class="chip" data-fault="brakes">الفرامل</button>
+        <button type="button" class="chip" data-fault="ac">التكييف</button>
+        <button type="button" class="chip" data-fault="check_engine">Check Engine</button>
+        <button type="button" class="chip" data-fault="misfire">تقطيع ورجة</button>
+        <button type="button" class="chip" data-fault="suspension">صوت العفشة</button>
+        <button type="button" class="chip" data-fault="steering">الدركسيون</button>
+        <button type="button" class="chip" data-fault="smoke">دخان الشكمان</button>
+        <button type="button" class="chip" data-fault="alternator">الدينامو</button>
+      </div>
 
-                        <!-- الموديل -->
-                        <div>
-                            <label for="carModel" class="block text-sm font-medium text-slate-300 mb-1.5">الموديل (الفئة)</label>
-                            <input type="text" id="carModel" required placeholder="مثال: إلنترا، صني، كورولا، تيبو..." 
-                                class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors">
-                        </div>
+      <label for="faultDesc">وصف العطل أو الأعراض بالتفصيل</label>
+      <textarea id="faultDesc" placeholder="مثال: الحرارة بتعلى في الزحمة بس، أو في صوت تكتكة لما بدور، أو العربية بتنتش على السرعة..."></textarea>
 
-                        <!-- سنة الصنع -->
-                        <div>
-                            <label for="carYear" class="block text-sm font-medium text-slate-300 mb-1.5">سنة الصنع</label>
-                            <select id="carYear" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors">
-                            </select>
-                        </div>
-                    </div>
-                </div>
+      <details style="margin-top: 10px;">
+        <summary style="cursor: pointer; color: var(--muted); font-size: 0.88rem;">إعدادات Gemini API (لتعزيز التحليل بالذكاء الاصطناعي)</summary>
+        <div style="margin-top: 8px;">
+          <input id="apiKeyInput" type="password" placeholder="أدخل Gemini API Key إذا رغبت بتخصيصه (يُحفظ محلياً فقط)" />
+          <div class="small-note">يعمل النظام تلقائياً بقاعدة التشخيص الفوري الشاملة لكل الأعطال، ويستخدم Gemini API عند توفر المفتاح.</div>
+        </div>
+      </details>
 
-                <!-- 2. وصف العطل -->
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <label for="problemDesc" class="font-heading font-bold text-lg text-white flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-sm">2</span>
-                            اوصف العطل أو الأعراض
-                        </label>
-                        <span class="text-xs text-slate-400">اكتب بطريقتك العادية</span>
-                    </div>
+      <div class="actions" style="margin-top: 14px;">
+        <button type="button" class="primary" id="diagnoseBtn">تشخيص العطل الآن</button>
+        <button type="button" class="secondary" id="clearBtn">مسح</button>
+      </div>
+    </section>
 
-                    <div class="flex flex-wrap gap-2 mb-3">
-                        <button type="button" onclick="fillSampleProblem('العربية بتنتش معايا على السرعات وفيه ضعف سحب واضح واستهلاك بنزين عالي')" 
-                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-bolt text-brand-orange"></i> تنتيش وضعف سحب
-                        </button>
-                        <button type="button" onclick="fillSampleProblem('لمبة التشيك إنجن (Check Engine) منورة في التابلوه والعربية بتبرجل وهي واقفة على السلانسيه')" 
-                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-triangle-exclamation text-yellow-500"></i> لمبة التشيك منورة
-                        </button>
-                        <button type="button" onclick="fillSampleProblem('مؤشر حرارة الموتور بيعلى لما بقف في الزحمة والمروحة صوتها عالي')" 
-                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-temperature-high text-red-500"></i> ارتفاع حرارة المحرك
-                        </button>
-                        <button type="button" onclick="fillSampleProblem('لما باجي أدور العربية الصبح بسمع صوت تكتكة سريعة والمارش مش بيلف')" 
-                            class="text-xs bg-brand-dark hover:bg-brand-border text-slate-300 border border-brand-border rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-car-battery text-blue-400"></i> صوت تكتكة عند الدوارة
-                        </button>
-                    </div>
+    <section class="result-card" id="resultCard" aria-live="polite">
+      <span class="badge badge-warn" id="severityBadge">متوسط الخطورة</span>
+      <div class="box">
+        <h3>السبب المحتمل والقطعة المعنية</h3>
+        <p id="causeText"></p>
+      </div>
+      <div class="box">
+        <h3>مكان القطعة داخل السيارة</h3>
+        <p id="locationText"></p>
+      </div>
+      <div class="box">
+        <h3>خطوات الفحص والإصلاح الذاتي (DIY)</h3>
+        <ol id="stepsList"></ol>
+      </div>
+      <div class="box">
+        <h3>قطعة الغيار المطلوبة للبحث</h3>
+        <p id="partText"></p>
+      </div>
 
-                    <textarea id="problemDesc" rows="3" required placeholder="مثال: العربية بتغيب في الدوارة الصبح، ولما بدوس بنزين بتكتم..." 
-                        class="w-full bg-brand-dark border border-brand-border rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors resize-none"></textarea>
-                </div>
+      <div class="ext-links">
+        <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer">أقرب منافذ بيع القطعة على الخرائط</a>
+        <a id="ytLink" class="yt" href="#" target="_blank" rel="noopener noreferrer">فيديو شرح الإصلاح على يوتيوب</a>
+      </div>
+      <div class="small-note" id="modeNote"></div>
+    </section>
+  </div>
 
-                <!-- زر الفحص -->
-                <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-brand-orange to-orange-600 hover:from-brand-orangeHover hover:to-orange-700 text-white font-heading font-bold text-lg py-4 px-6 rounded-xl shadow-lg shadow-orange-500/25 transition-all transform active:scale-[0.99] flex items-center justify-center gap-3">
-                    <i class="fa-solid fa-magnifying-glass-chart"></i>
-                    <span>افحص العطل الآن</span>
-                </button>
-            </form>
-        </section>
+  <script>
+    const DEFAULT_GEMINI_API_KEY = "YOUR_GEMINI_API_KEY";
 
-        <!-- مؤشر التحميل -->
-        <section id="loadingSection" class="hidden bg-brand-card rounded-2xl border border-brand-border p-10 text-center space-y-4">
-            <div class="relative w-16 h-16 mx-auto">
-                <div class="absolute inset-0 rounded-full border-4 border-brand-border"></div>
-                <div class="absolute inset-0 rounded-full border-4 border-brand-orange border-t-transparent animate-spin"></div>
-                <i class="fa-solid fa-gears text-brand-orange text-2xl absolute inset-0 flex items-center justify-center"></i>
-            </div>
-            <h3 class="font-heading font-bold text-xl text-white">جاري فحص الأعراض وتحليل البيانات...</h3>
-        </section>
+    const FAULTS_DB = {
+      overheating: {
+        title: "ارتفاع درجة حرارة المحرك",
+        severity: "عالي الخطورة — أوقف السيارة فوراً إذا اقتربت من الأحمر",
+        severityClass: "badge-danger",
+        cause: "نقص سائل التبريد، تلف بلف الحرارة (Thermostat)، انسداد الردياتير، ضعف مضخة المياه (طلمبة المياه)، أو توقف مروحة التبريد.",
+        location: "مقدمة المحرك خلف الشبك الأمامي (الردياتير والمروحة)، وبجانب كتلة المحرك (بلف الحرارة وطلمبة المياه) وقربة المياه.",
+        part: "بلف حرارة / مروحة تبريد / ردياتير / طلمبة مياه",
+        steps: [
+          "أوقف السيارة في مكان آمن وأطفئ المحرك دون فتح غطاء الردياتير وهو ساخن جداً.",
+          "افحص مستوى سائل التبريد في القربة الاحتياطية بعد تهدئة الحرارة.",
+          "شغّل المحرك وراقب عمل مروحة التبريد وتدفق السائل وتأكد من عدم وجود تسريب أسفل السيارة.",
+          "إذا استمر ارتفاع الحرارة مع نقص السائل أو سخونة خرطوم وعدم سخونة الآخر، افحص بلف الحرارة وطلمبة المياه."
+        ]
+      },
+      battery: {
+        title: "ضعف البطارية أو عدم دوران المارش",
+        severity: "متوسط — قد يمنع تشغيل السيارة",
+        severityClass: "badge-warn",
+        cause: "هبوط جهد البطارية، أملاح أو ارتخاء على أقطاب البطارية، أو تلف ملفات/فحمات المارش.",
+        location: "البطارية في حوض المحرك (غالباً على أحد الجانبين)، والمارش أسفل المحرك جهة ناقل الحركة (الفتيس).",
+        part: "بطارية سيارة / أقطاب بطارية / مارش",
+        steps: [
+          "تحقق من إضاءة التابلوه وقوة الكشافات عند فتح السويتش.",
+          "افحص أقطاب البطارية للتأكد من إحكام ربطها وخلوها من الأكسدة البيضاء.",
+          "إذا سمعت صوت (تكة) واحدة أو متكررة دون دوران المحرك، جرّب تشغيل السيارة بكابل اشتراك لاختبار البطارية.",
+          "إذا دارت البطارية بقوة ولم يلف المارش أو صدر صوت احتكاك حاد، فالمشكلة غالباً في المارش أو توصيلاته."
+        ]
+      },
+      brakes: {
+        title: "صوت صفير أو ضعف في الفرامل",
+        severity: "عالي الخطورة — افحص الفرامل قبل القيادة لمسافات",
+        severityClass: "badge-danger",
+        cause: "تآكل تيل الفرامل ووصوله لمؤشر التحذير، تلف أو اعوجاج طنابير الفرامل، أو وجود هواء/نقص في زيت الفرامل.",
+        location: "داخل العجلات الأربع خلف الجنوط (التيل والطنابير والكاليبر)، وخزان زيت الفرامل في أعلى حوض المحرك جهة السائق.",
+        part: "تيل فرامل أمامي أو خلفي / طنابير فرامل / زيت فرامل DOT4",
+        steps: [
+          "تحقق من مستوى زيت الفرامل في الخزان وعدم وجود تسريب حول العجلات.",
+          "انظر من خلال فتحات الجنط لفحص سمك تيل الفرامل وملمس سطح الطنبور.",
+          "لاحظ هل يظهر الصفير باستمرار أم عند الضغط على دواسة الفرامل فقط، وهل توجد رجة في الدواسة عند التهدئة.",
+          "استبدل التيل فوراً إذا قل سمكه عن الحد الآمن لتجنب خدش أو إتلاف الطنابير."
+        ]
+      },
+      ac: {
+        title: "ضعف تبريد التكييف أو خروج هواء ساخن",
+        severity: "منخفض — عطل راحة وتشغيل",
+        severityClass: "badge-ok",
+        cause: "نقص غاز الفريون، اتساخ سربنتينة التكييف الأمامية أو فلتر المكيف، أو فصل كلتش الكمبروسر.",
+        location: "سربنتينة التكييف أمام الردياتير، الكمبروسر متصل بسير المجموعة في حوض المحرك، وفلتر المكيف خلف درج التابلوه.",
+        part: "غاز فريون / فلتر مكيف / كمبروسر تكييف",
+        steps: [
+          "شغّل التكييف على أقصى تبريد وتأكد من دوران مروحة المكيف الداخلية والخارجية.",
+          "افحص فلتر المكيف خلف الدرج ونظفه أو استبدله إذا كان مسدوداً بالأتربة.",
+          "راقب هل يبدأ الكمبروسر في العمل وتعشيق الكلتش عند تشغيل زر A/C.",
+          "إذا كان الهواء ضعيفاً رغم صوت المروحة فالمشكلة غالباً في الفلتر أو بوابات الهواء، وإذا لم يبرد فافحص الفريون والتسريب."
+        ]
+      },
+      check_engine: {
+        title: "إضاءة لمبة Check Engine",
+        severity: "متوسط إلى مرتفع — يعتمد على ثبات أو وميض اللمبة",
+        severityClass: "badge-warn",
+        cause: "خلل في حساس الأكسجين أو حساس الهواء/الخانق، عدم إحكام غطاء خزان الوقود، أو بداية تقطيع في الاشتعال.",
+        location: "حساسات متعددة على مجرى الهواء، البوابات، العادم، وحساس الكرنك/الكامة حول المحرك.",
+        part: "حساس أكسجين / بواجي / كويلات / تنظيف بوابة",
+        steps: [
+          "لاحظ هل اللمبة مضاءة بثبات أم تومض (الوميض يعني عطل اشتعال يستدعي تقليل الحمل فوراً).",
+          "تأكد من إحكام غلق غطاء تانك البنزين وعدم وجود رائحة بنزين أو ضعف في سحب السيارة.",
+          "افحص وجود أي خرطوم هواء مفصول أو مشقوق في حوض المحرك.",
+          "اقرأ كود العطل بجهاز OBD2 لتحديد الحساس أو الدائرة الدقيقة قبل تغيير أي قطعة."
+        ]
+      },
+      misfire: {
+        title: "تقطيع أو رجة في المحرك أثناء الوقوف أو التسارع",
+        severity: "متوسط — يؤثر على استهلاك الوقود وسحب المحرك",
+        severityClass: "badge-warn",
+        cause: "استهلاك البواجي (شمعات الإشعال) أو ضعف الكويلات/أسلاك البواجي، اتساخ البوابة أو الرشاشات، أو سحب هواء إضافي.",
+        location: "أعلى المحرك تحت غطاء المحرك البلاستيكي (البواجي والكويلات)، وعلى مجرى سحب الهواء (البوابة والرشاشات).",
+        part: "بواجي / كويل إشعال / منظف بوابة و رشاشات",
+        steps: [
+          "لاحظ هل الرجة تظهر في السلانسيه أثناء الوقوف أم عند الضغط المفاجئ على البنزين.",
+          "افحص البواجي والكويلات للتأكد من عدم وجود كربون زائد أو تشقق أو ضعف شرارة.",
+          "تحقق من نظافة بوابة الهواء وسلامة خراطيم الفاكيوم المحيطة بها.",
+          "إذا ظهر كود أسطوانة محددة، جرّب تبديل الكويل بين أسطوانتين لملاحظة انتقال العطل."
+        ]
+      },
+      suspension: {
+        title: "طقطقة أو صوت خبط في العفشة والمطبات",
+        severity: "متوسط إلى مرتفع — يؤثر على ثبات السيارة",
+        severityClass: "badge-warn",
+        cause: "تآكل جلب المقصات أو بيض المقص/البارة، تلف مساعدين أو بطاحات المساعدين، أو خلوص في كبالن العجل.",
+        location: "أسفل السيارة وحول العجلات الأمامية والخلفية (المقصات، المساعدين، أذرعة الدركسيون، والكبالن).",
+        part: "مقصات أو جلب مقص / مساعدين / بيض بارة أو مقص / كوبلن",
+        steps: [
+          "حدد متى يظهر الصوت: فوق المطبات المستقيمة أم عند لف الطارة والملفات.",
+          "افحص كاوتش الكبالن للتأكد من عدم وجود شحم متسرب أو تمزق.",
+          "اضغط بقوة على ركن السيارة من الأعلى ثم اتركها لملاحظة ارتداد المساعدين دون اهتزاز متكرر.",
+          "ارفع السيارة على كوريك أو مصعد لفحص خلوص الجلب والبيض والأذرعة بأمان."
+        ]
+      },
+      steering: {
+        title: "ثقل الدركسيون أو صوت عند لفه",
+        severity: "متوسط إلى مرتفع — يتعلق بالتحكم في التوجيه",
+        severityClass: "badge-warn",
+        cause: "نقص زيت الباور الهيدروليكي، ارتخاء أو تلف سير المجموعة، ضعف طلمبة الباور، أو مشكلة في علبة الدركسيون أو رولمان البلي.",
+        location: "قربة زيت الباور وطلمبة الباور وسير المجموعة في حوض المحرك، وعلبة الدركسيون أسفل السيارة.",
+        part: "زيت باور / سير مجموعة / طلمبة باور / رولمان بلي عجلة",
+        steps: [
+          "افحص مستوى ولون زيت الباور في القربة المخصصة له (في السيارات ذات الباور الهيدروليكي).",
+          "افحص سير المجموعة للتأكد من عدم وجود تشققات أو ارتخاء أو صوت صرير عند لف الطارة.",
+          "لاحظ هل الصوت يظهر عند لف العجل في المكان أم أثناء السير بسرعة معينة.",
+          "تجنب إبقاء الطارة ملفوفة بالكامل للنهاية لفترات طويلة لتقليل الضغط على النظام."
+        ]
+      },
+      smoke: {
+        title: "دخان أبيض أو أزرق أو أسود من العادم",
+        severity: "عالي الخطورة — يدل على احتراق غير طبيعي أو تسريب",
+        severityClass: "badge-danger",
+        cause: "الدخان الأبيض الكثيف قد يشير لتسرب مياه لغرفة الاحتراق، والأزرق لحرق زيت المحرك (شامبر/جوانات صباب)، والأسود لزيادة الوقود أو انسداد فلتر الهواء.",
+        location: "مخرج العادم (الشكمان) في مؤخرة السيارة، مع فحص المحرك والزيت وسائل التبريد وفلتر الهواء في الأمام.",
+        part: "فلتر هواء / جوانات صباب أو شنابر / حساسات خليط الوقود",
+        steps: [
+          "لاحظ لون الدخان ووقته: عند التشغيل الصباحي البارد أم مع الدعس المستمر.",
+          "افحص مقاس زيت المحرك وقربة المياه للتأكد من عدم نقص مفاجئ أو اختلاط السوائل.",
+          "افحص فلتر الهواء وتأكد من عدم انسداده بالأتربة أو تشبعه بالزيت.",
+          "إذا كان الدخان كثيفاً أو مصحوباً بسخونة أو تقطيع، أوقف السيارة وافحص المحرك فوراً."
+        ]
+      },
+      alternator: {
+        title: "ضعف شحن الدينامو أو خفوت الأنوار",
+        severity: "متوسط — قد يؤدي لتفريغ البطارية أثناء السير",
+        severityClass: "badge-warn",
+        cause: "تآكل فحمات أو كتاوت الدينامو، ارتخاء أو انقطاع سير الدينامو، أو ضعف التوصيلات الأرضية.",
+        location: "الدينامو والسير في مقدمة أو جانب المحرك، والبطارية في حوض المحرك.",
+        part: "سير دينامو / كتاوت أو فحمات دينامو / دينامو",
+        steps: [
+          "افحص سير الدينامو للتأكد من سلامته وشدّه المناسب.",
+          "راقب إضاءة لمبة البطارية في التابلوه أثناء دوران المحرك.",
+          "اختبر جهد البطارية والسيارة دائرة (المعتاد غالباً بين 13.5V و14.5V تقريباً حسب السيارة).",
+          "افحص كابلات البطارية والأرضي المثبت على جسم السيارة والمحرك للتأكد من عدم وجود صدأ أو ارتخاء."
+        ]
+      }
+    };
 
-        <!-- قسم عرض النتائج -->
-        <section id="resultsSection" class="hidden space-y-6">
-            <div class="bg-brand-card rounded-2xl border border-brand-border p-6 md:p-8 space-y-4 shadow-xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="font-heading font-bold text-xl text-brand-orange flex items-center gap-2">
-                        <i class="fa-solid fa-stethoscope"></i> نتيحة الفحص المبدئي
-                    </h3>
-                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-emerald-500/30">دقة 90%</span>
-                </div>
-                
-                <div class="bg-brand-dark rounded-xl p-5 border border-brand-border">
-                    <p id="resultIntro" class="text-xs text-slate-400 mb-1"></p>
-                    <p id="resultText" class="text-slate-200 text-base leading-relaxed"></p>
-                </div>
+    const carModelEl = document.getElementById("carModel");
+    const faultSelectEl = document.getElementById("faultSelect");
+    const faultDescEl = document.getElementById("faultDesc");
+    const apiKeyEl = document.getElementById("apiKeyInput");
+    const diagnoseBtn = document.getElementById("diagnoseBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const resultCard = document.getElementById("resultCard");
+    const severityBadge = document.getElementById("severityBadge");
+    const causeText = document.getElementById("causeText");
+    const locationText = document.getElementById("locationText");
+    const stepsList = document.getElementById("stepsList");
+    const partText = document.getElementById("partText");
+    const mapsLink = document.getElementById("mapsLink");
+    const ytLink = document.getElementById("ytLink");
+    const modeNote = document.getElementById("modeNote");
 
-                <div class="bg-brand-dark rounded-xl p-5 border border-brand-border flex flex-col items-center justify-center">
-                    <span class="bg-blue-500/20 text-blue-300 text-xs px-2.5 py-1 rounded-md border border-blue-500/30 mb-3">منطقة المحرك (الكبوت)</span>
-                    <svg viewBox="0 0 300 140" class="w-full max-w-[260px] h-auto">
-                        <rect x="20" y="25" width="260" height="90" rx="25" fill="#1E293B" stroke="#475569" stroke-width="2"/>
-                        <path d="M 185 32 L 210 38 L 210 102 L 185 108 Z" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-                        <path d="M 215 32 Q 275 32 275 70 Q 275 108 215 108 Z" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
-                        <circle cx="245" cy="70" r="14" fill="#F97316" fill-opacity="0.3">
-                            <animate attributeName="r" values="8;18;8" dur="1.5s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="245" cy="70" r="6" fill="#F97316"/>
-                        <text x="245" y="73" fill="#64748B" font-size="9" text-anchor="middle" font-family="Tajawal">الأمام</text>
-                    </svg>
-                    <p class="text-xs text-slate-400 mt-2">مكان العطل المتوقع مظلل بالبرتقالي</p>
-                </div>
-            </div>
-        </section>
-    </main>
+    const savedKey = localStorage.getItem("mp_gemini_key");
+    if (savedKey) apiKeyEl.value = savedKey;
 
-    <footer class="border-t border-brand-border py-6 text-center text-xs text-slate-400">
-        ميكانيكي بلس — أداة مساعدة ذكية للفحص المبدئي للأعطال
-    </footer>
-
-    <script>
-        // تعبئة السنوات
-        const yearSelect = document.getElementById('carYear');
-        for (let y = 2026; y >= 1995; y--) {
-            const opt = document.createElement('option');
-            opt.value = y;
-            opt.textContent = y;
-            yearSelect.appendChild(opt);
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const key = chip.dataset.fault;
+        faultSelectEl.value = key;
+        if (!faultDescEl.value.trim() && FAULTS_DB[key]) {
+          faultDescEl.value = FAULTS_DB[key].title;
         }
+        runDiagnosis();
+      });
+    });
 
-        function fillSampleProblem(text) {
-            document.getElementById('problemDesc').value = text;
+    faultSelectEl.addEventListener("change", () => {
+      const key = faultSelectEl.value;
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.fault === key);
+      });
+      if (key && FAULTS_DB[key] && !faultDescEl.value.trim()) {
+        faultDescEl.value = FAULTS_DB[key].title;
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      carModelEl.value = "";
+      faultSelectEl.value = "";
+      faultDescEl.value = "";
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      resultCard.classList.remove("show");
+    });
+
+    function detectFaultKey(selectedKey, descText) {
+      if (selectedKey && FAULTS_DB[selectedKey]) return selectedKey;
+      const t = (descText || "").toLowerCase();
+      if (/حرار|سخن|ردياتير|مروحة|بلف|غليان|temp|heat|overheat/.test(t)) return "overheating";
+      if (/بطاري|مارش|تكة|تشغيل|يدور|battery|starter/.test(t)) return "battery";
+      if (/فرامل|صفير|تيل|طنابير|brake/.test(t)) return "brakes";
+      if (/تكييف|فريون|كمبروسر|ساقع|ac|cool/.test(t)) return "ac";
+      if (/تشيك|check engine|لمبة|حساس|obd/.test(t)) return "check_engine";
+      if (/تقطيع|رجة|ينتش|بواجي|كويل|سلانسيه|misfire/.test(t)) return "misfire";
+      if (/عفش|طقطق|خبط|مطب|مساعد|مقص|كوبلن|suspension/.test(t)) return "suspension";
+      if (/دركسيون|طارة|باور|steering/.test(t)) return "steering";
+      if (/دخان|شكمان|عادم|أبيض|أزرق|أسود|smoke|exhaust/.test(t)) return "smoke";
+      if (/دينامو|شحن|أنوار|alternator/.test(t)) return "alternator";
+      return "check_engine";
+    }
+
+    function renderDiagnosis(data, carName, sourceLabel) {
+      severityBadge.textContent = data.severity;
+      severityBadge.className = "badge " + (data.severityClass || "badge-warn");
+
+      const carPrefix = carName ? `للسيارة (${carName}): ` : "";
+      causeText.textContent = carPrefix + data.cause;
+      locationText.textContent = data.location;
+      partText.textContent = data.part;
+
+      stepsList.innerHTML = "";
+      (data.steps || []).forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsList.appendChild(li);
+      });
+
+      const mapQuery = encodeURIComponent(`محل قطع غيار سيارات ${data.part} ${carName}`.trim());
+      const ytQuery = encodeURIComponent(`اصلاح ${data.title} ${carName} DIY`.trim());
+
+      mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+      ytLink.href = `https://www.youtube.com/results?search_query=${ytQuery}`;
+      modeNote.textContent = sourceLabel;
+
+      resultCard.classList.add("show");
+      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function tryGeminiEnhancement(carName, userDesc, baseData, apiKey) {
+      const effectiveKey = (apiKey || DEFAULT_GEMINI_API_KEY || "").trim();
+      if (!effectiveKey || effectiveKey === "YOUR_GEMINI_API_KEY") {
+        throw new Error("Missing Gemini API Key");
+      }
+
+      const prompt = `أنت مساعد تشخيص أعطال سيارات عملي ودقيق باللغة العربية.
+السيارة: ${carName || "غير محددة"}
+وصف العطل: ${userDesc || baseData.title}
+أعطني JSON فقط بالمفاتيح التالية:
+{"title":"...","severity":"...","cause":"...","location":"...","part":"...","steps":["خطوة 1","خطوة 2","خطوة 3","خطوة 4"]}`;
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(effectiveKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
         }
+      );
+      if (!res.ok) throw new Error("Gemini API error");
+      const json = await res.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleanJson = rawText.replace(/```json|```/gi, "").trim();
+      const parsed = JSON.parse(cleanJson);
+      return {
+        title: parsed.title || baseData.title,
+        severity: parsed.severity || baseData.severity,
+        severityClass: baseData.severityClass,
+        cause: parsed.cause || baseData.cause,
+        location: parsed.location || baseData.location,
+        part: parsed.part || baseData.part,
+        steps: Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps : baseData.steps
+      };
+    }
 
-        document.getElementById('diagnosticForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const make = document.getElementById('carMake').value;
-            const model = document.getElementById('carModel').value;
-            const year = document.getElementById('carYear').value;
-            const desc = document.getElementById('problemDesc').value;
+    async function runDiagnosis() {
+      const carName = carModelEl.value.trim();
+      const rawDesc = faultDescEl.value.trim();
+      const key = detectFaultKey(faultSelectEl.value, rawDesc);
+      const base = FAULTS_DB[key] || FAULTS_DB.check_engine;
 
-            const loading = document.getElementById('loadingSection');
-            const results = document.getElementById('resultsSection');
-            
-            loading.classList.remove('hidden');
-            results.classList.add('hidden');
+      const customData = {
+        ...base,
+        title: rawDesc || base.title
+      };
 
-            setTimeout(() => {
-                loading.classList.add('hidden');
-                results.classList.remove('hidden');
-                
-                document.getElementById('resultIntro').textContent = `تشخيص سيارة ${make} ${model} موديل ${year}:`;
-                
-                let diagnostic = `بناءً على وصفك ("${desc}"): `;
-                if (desc.includes('تنتش') || desc.includes('سحب')) {
-                    diagnostic += `الاحتمال الأكبر هو تلف أو اتساخ "البوجيهات" (شمعات الاحتراق)، أو انسداد فلتر البنزين أو رشاشات الوقود، مما يمنع الاحتراق المتوازن. يُنصح بفحص البوجيهات ومستوى ضغط طرمبة البنزين.`;
-                } else if (desc.includes('لمبة') || desc.includes('التشيك')) {
-                    diagnostic += `إضاءة لمبة الأعطال تشير غالباً إلى مشكلة في "حساس الشكمان" (Oxygen Sensor) أو حساس الهواء (MAF)، أو خلل مؤقت في احتراق إحدى الأسطوانات. يُنصح بتوصيل جهاز OBD-II لقراءة كود العطل بدقة.`;
-                } else if (desc.includes('حرارة') || desc.includes('سخونة')) {
-                    diagnostic += `ارتفاع الحرارة مع الوقوف يشير إلى ضعف مروحة التبريد، أو نقص مياه الردياتير، أو مشكلة في "ثرموستات الكوع". يرجى عدم فتح غطاء الردياتير والعربية ساخنة، وفحص دورة التبريد عند فني فوراً.`;
-                } else {
-                    diagnostic += `يُرجح وجود مشكلة في دورة الإشعال أو إمداد الوقود (البطارية أو المارش أو حساس الكرنك). يُنصح بفحص فولتية البطارية والتأكد من سلامة التوصيلات الكهربائية.`;
-                }
-                
-                document.getElementById('resultText').textContent = diagnostic;
-                results.scrollIntoView({ behavior: 'smooth' });
-            }, 1200);
-        });
+      renderDiagnosis(customData, carName, "وضع التشخيص الفوري الشامل");
 
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
+      const apiKey = (apiKeyEl.value.trim() || DEFAULT_GEMINI_API_KEY).trim();
+      if (apiKey && apiKey !== "YOUR_GEMINI_API_KEY") {
+        if (apiKeyEl.value.trim()) {
+          localStorage.setItem("mp_gemini_key", apiKeyEl.value.trim());
         }
-    </script>
+        modeNote.textContent = "جاري تحليل العطل عبر Gemini API...";
+        try {
+          const enhanced = await tryGeminiEnhancement(carName, rawDesc, customData, apiKey);
+          renderDiagnosis(enhanced, carName, "تم التحليل عبر Gemini API");
+        } catch (_) {
+          renderDiagnosis(customData, carName, "تعذر الاتصال بـ Gemini API؛ تم عرض التشخيص الفوري الكامل.");
+        }
+      }
+    }
+
+    diagnoseBtn.addEventListener("click", runDiagnosis);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
